@@ -1,0 +1,23 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Canonique : invitenous.com uniquement
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# digiinvit.com → invitenous.com (301)
+RewriteCond %{HTTP_HOST} ^(www\.)?digiinvit\.com$ [NC]
+RewriteRule ^ https://invitenous.com%{REQUEST_URI} [R=301,L]
+
+# www → apex
+RewriteCond %{HTTP_HOST} ^www\.invitenous\.com$ [NC]
+RewriteRule ^ https://invitenous.com%{REQUEST_URI} [R=301,L]
+
+RewriteRule ^i/([a-z0-9\-]+)/?$ i.php?slug=$1 [L,QSA]
+RewriteRule ^carte/([a-z0-9\-]+)/([a-f0-9]{32})/?$ carte.php?slug=$1&t=$2 [L,QSA]
+</IfModule>
+
+# Protéger config
+<FilesMatch "^(config\.php)$">
+  Require all denied
+</FilesMatch>

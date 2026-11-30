@@ -1,0 +1,5 @@
+# Autoriser lecture images, interdire exécution PHP
+<FilesMatch "\.php$">
+Require all denied
+</FilesMatch>
+Options -Indexes
